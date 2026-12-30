@@ -1,0 +1,143 @@
+{
+  "info": {
+    "name": "Email Priority Classifier",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "emailId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Health check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "02 Create email",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/emails",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": 1,\n  \"sender\": \"placement@college.edu\",\n  \"subject\": \"Drive registration\",\n  \"body\": \"Register for the drive by tomorrow 5 PM.\",\n  \"received_at\": \"2026-12-30T09:00:00+05:30\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('emailId', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Import emails",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/emails/import",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"emails\": [\n    {\n      \"user_id\": 1,\n      \"sender\": \"placement@college.edu\",\n      \"subject\": \"Drive registration\",\n      \"body\": \"Register for the drive by tomorrow 5 PM.\",\n      \"received_at\": \"2026-12-30T09:00:00+05:30\"\n    },\n    {\n      \"user_id\": 1,\n      \"sender\": \"friend@gmail.com\",\n      \"subject\": \"Lunch\",\n      \"body\": \"Lunch on Friday?\",\n      \"received_at\": \"2026-12-30T09:00:00+05:30\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "04 Classify",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/emails/{{emailId}}/classify"
+      }
+    },
+    {
+      "name": "05 List all",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/emails"
+      }
+    },
+    {
+      "name": "06 High priority",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/emails?priority=high"
+      }
+    },
+    {
+      "name": "07 By category",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/emails?category=placement"
+      }
+    },
+    {
+      "name": "08 Get one",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/emails/{{emailId}}"
+      }
+    },
+    {
+      "name": "09 Update",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/emails/{{emailId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"priority\": \"Medium\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "10 Delete",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/emails/{{emailId}}"
+      }
+    }
+  ]
+}

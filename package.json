@@ -1,0 +1,19 @@
+{
+  "name": "email-priority-classifier",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node scripts/seed.js",
+    "evaluate": "node scripts/evaluate.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "express": "^5.3.0"
+  }
+}
